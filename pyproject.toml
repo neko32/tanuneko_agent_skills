@@ -1,11 +1,18 @@
+[build-system]
+requires = ["setuptools>=68.0"]
+build-backend = "setuptools.build_meta"
+
 [project]
 name = "tanuneko-agent-skills"
 version = "0.1.0"
-description = "Agent skills for tanuneko"
+description = "Installable agent skills for Claude Code and other agents"
 requires-python = ">=3.12"
 dependencies = [
     "requests>=2.32.0",
 ]
+
+[project.scripts]
+tanuneko = "tanuneko.__main__:main"
 
 [project.optional-dependencies]
 dev = [
@@ -15,9 +22,12 @@ dev = [
     "ruff>=0.9.0",
 ]
 
+[tool.setuptools.packages.find]
+include = ["tanuneko*", "skills*"]
+
 [tool.pytest.ini_options]
 testpaths = ["tests"]
-addopts = "--cov=skills --cov-report=html:docs/coverage --cov-report=term-missing"
+addopts = "--cov=skills --cov=tanuneko --cov-report=html:docs/coverage --cov-report=term-missing"
 
 [tool.ruff]
 line-length = 100
